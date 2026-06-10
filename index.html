@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes, viewport-fit=cover">
+  <title>Tracker Akun Premium • Live Countdown</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: #0b0f15;
+      font-family: 'Segoe UI', Roboto, system-ui, -apple-system, sans-serif;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      min-height: 100vh;
+      padding: 16px 12px 30px;
+      color: #eef5ff;
+      margin: 0;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 480px;
+      background: #121820;
+      border-radius: 32px;
+      padding: 22px 18px 26px;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6), 0 0 0 1px rgba(74, 144, 226, 0.15);
+      border: 1px solid rgba(255,255,255,0.08);
+    }
+
+    h1 {
+      font-size: 1.9rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      background: linear-gradient(135deg, #9fc9ff, #4a90e2);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+    }
+
+    .subtitle {
+      font-size: 0.9rem;
+      color: #8e9db2;
+      margin-bottom: 24px;
+      border-left: 3px solid #4a90e2;
+      padding-left: 12px;
+    }
+
+    .form-card {
+      background: #1e2733;
+      border-radius: 24px;
+      padding: 18px 16px;
+      margin-bottom: 24px;
+      box-shadow: inset 0 1px 1px rgba(255,255,255,0.05);
+    }
+
+    .input-group {
+      margin-bottom: 16px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      color: #b0c7e0;
+      margin-bottom: 5px;
+    }
+
+    input, select {
+      width: 100%;
+      padding: 14px 14px;
+      border-radius: 16px;
+      border: 1px solid #2e3b4a;
+      background: #0f161e;
+      color: #f0f6ff;
+      font-size: 1rem;
+      outline: none;
+      transition: 0.2s;
+      -webkit-appearance: none;
+      appearance: none;
+      font-family: inherit;
+    }
+
+    input:focus, select:focus {
+      border-color: #4a90e2;
+      box-shadow: 0 0 0 3px rgba(74,144,226,0.3);
+    }
+
+    select {
+      background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="%234a90e2"><path d="M7 10l5 5 5-5z"/></svg>');
+      background-repeat: no-repeat;
+      background-position: right 14px center;
+      background-size: 20px;
+    }
+
+    .custom-durasi-wrapper {
+      margin-top: 10px;
+      display: none;
+    }
+
+    .custom-durasi-wrapper.active {
+      display: block;
+    }
+
+    .btn-tambah {
+      width: 100%;
+      background: linear-gradient(135deg, #3366cc, #1e3b6b);
+      border: none;
+      color: white;
+      font-weight: 700;
+      font-size: 1.1rem;
+      padding: 15px 20px;
+      border-radius: 20px;
+      box-shadow: 0 8px 18px rgba(0,80,200,0.35);
+      letter-spacing: 0.4px;
+      transition: all 0.2s;
+      cursor: pointer;
+      margin-top: 6px;
+      border: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .btn-tambah:active {
+      transform: scale(0.96);
+      background: #1f3f7a;
+      box-shadow: 0 4px 10px rgba(0,60,180,0.6);
+    }
+
+    .list-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin: 16px 0 10px;
+    }
+
+    .list-header h2 {
+      font-size: 1.2rem;
+      font-weight: 600;
+      color: #cddefa;
+    }
+
+    .badge {
+      background: #1f2c3a;
+      padding: 4px 12px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      color: #b3ceff;
+    }
+
+    .akun-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 480px;
+      overflow-y: auto;
+      padding-right: 4px;
+    }
+
+    .akun-item {
+      background: #1a212b;
+      border-radius: 20px;
+      padding: 14px 14px 12px;
+      border: 1px solid #2b3645;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 6px 12px rgba(0,0,0,0.3);
+    }
+
+    .info-akun {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      flex: 2;
+      min-width: 180px;
+    }
+
+    .nama-apk {
+      font-weight: 700;
+      font-size: 1rem;
+      color: #ffffff;
+    }
+
+    .tanggal-info {
+      font-size: 0.8rem;
+      color: #bdd3f0;
+      background: rgba(74, 144, 226, 0.12);
+      padding: 5px 10px;
+      border-radius: 12px;
+      display: inline-block;
+      margin-top: 2px;
+      line-height: 1.4;
+      border: 1px solid rgba(74,144,226,0.25);
+    }
+
+    .countdown-box {
+      font-weight: 700;
+      font-size: 0.9rem;
+      background: #0b1219;
+      padding: 6px 10px;
+      border-radius: 14px;
+      display: inline-block;
+      letter-spacing: 0.2px;
+      transition: color 0.3s;
+      border: 1px solid #2c3b4e;
+      margin-top: 4px;
+    }
+
+    .status-warning {
+      color: #f7b731;
+      background: #2b2410;
+      border-color: #f7b731;
+    }
+
+    .status-expired {
+      color: #fc5c65;
+      background: #2a1215;
+      border-color: #fc5c65;
+    }
+
+    .btn-hapus {
+      background: #261a1f;
+      border: 1px solid #4a3b44;
+      color: #ff8a9a;
+      font-weight: 600;
+      font-size: 0.8rem;
+      padding: 8px 14px;
+      border-radius: 30px;
+      cursor: pointer;
+      transition: 0.2s;
+      margin-left: 8px;
+    }
+
+    .btn-hapus:active {
+      background: #4a2b34;
+      color: white;
+      border-color: #fc5c65;
+    }
+
+    .empty-state {
+      text-align: center;
+      color: #5e6e82;
+      padding: 28px 10px;
+      font-style: italic;
+      background: #141c24;
+      border-radius: 24px;
+    }
+
+    hr {
+      border-color: #23303e;
+      margin: 10px 0 16px;
+      opacity: 0.5;
+    }
+  </style>
+</head>
+<body>
+<div class="container">
+  <h1>⚡ Tracker Premium</h1>
+  <div class="subtitle">Sekretaris digital • hitung mundur real-time</div>
+
+  <!-- FORM INPUT (dengan custom durasi) -->
+  <div class="form-card">
+    <div class="input-group">
+      <label>📱 Nama Aplikasi</label>
+      <input type="text" id="namaAplikasi" placeholder="Netflix Private Syarif" autocomplete="off">
+    </div>
+    <div class="input-group">
+      <label>📅 Tanggal Beli</label>
+      <input type="date" id="tanggalBeli">
+    </div>
+    <div class="input-group">
+      <label>⏳ Durasi Premium</label>
+      <select id="durasiPremium">
+        <option value="7">7 Hari</option>
+        <option value="30" selected>30 Hari</option>
+        <option value="360">360 Hari</option>
+        <option value="custom">✏️ Custom (isi sendiri)</option>
+      </select>
+      <div class="custom-durasi-wrapper" id="customDurasiWrapper">
+        <input type="number" id="customDurasiInput" placeholder="Masukkan jumlah hari" min="1" value="1">
+      </div>
+    </div>
+    <button class="btn-tambah" id="btnTambah">➕ Tambah Akun</button>
+  </div>
+
+  <!-- DAFTAR AKUN -->
+  <div class="list-header">
+    <h2>📋 Akun Tersimpan</h2>
+    <span class="badge" id="jumlahAkun">0 akun</span>
+  </div>
+  <div id="akunContainer" class="akun-list">
+    <div class="empty-state">Belum ada akun. Tambahkan di atas ✨</div>
+  </div>
+  <hr>
+  <div style="font-size:0.7rem; color:#5f738c; text-align:center;">Data tersimpan otomatis di HP • live update tiap detik</div>
+</div>
+
+<script>
+  (function() {
+    const STORAGE_KEY = 'stok_premium_tracker_v2';
+
+    const namaInput = document.getElementById('namaAplikasi');
+    const tanggalInput = document.getElementById('tanggalBeli');
+    const durasiSelect = document.getElementById('durasiPremium');
+    const customWrapper = document.getElementById('customDurasiWrapper');
+    const customInput = document.getElementById('customDurasiInput');
+    const btnTambah = document.getElementById('btnTambah');
+    const akunContainer = document.getElementById('akunContainer');
+    const jumlahAkunSpan = document.getElementById('jumlahAkun');
+
+    // Toggle custom input
+    durasiSelect.addEventListener('change', function() {
+      if (durasiSelect.value === 'custom') {
+        customWrapper.classList.add('active');
+      } else {
+        customWrapper.classList.remove('active');
+      }
+    });
+
+    function setDefaultDate() {
+      const today = new Date();
+      const yyyy = today.getFullYear();
+      const mm = String(today.getMonth() + 1).padStart(2, '0');
+      const dd = String(today.getDate()).padStart(2, '0');
+      tanggalInput.value = `${yyyy}-${mm}-${dd}`;
+    }
+    setDefaultDate();
+
+    function getAkunData() {
+      const stored = localStorage.getItem(STORAGE_KEY);
+      if (!stored) return [];
+      try {
+        return JSON.parse(stored);
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function saveAkunData(dataArray) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(dataArray));
+    }
+
+    // Format tanggal ke YYYY-MM-DD lokal
+    function formatLocalDate(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function tambahAkun() {
+      const nama = namaInput.value.trim();
+      const tanggalBeliStr = tanggalInput.value; // YYYY-MM-DD dari input date
+
+      let durasiHari;
+      if (durasiSelect.value === 'custom') {
+        durasiHari = parseInt(customInput.value, 10);
+      } else {
+        durasiHari = parseInt(durasiSelect.value, 10);
+      }
+
+      if (!nama) {
+        alert('⚠️ Isi nama aplikasi dulu ya');
+        return;
+      }
+      if (!tanggalBeliStr) {
+        alert('📅 Pilih tanggal beli');
+        return;
+      }
+      if (isNaN(durasiHari) || durasiHari <= 0) {
+        alert('⏳ Durasi harus angka positif (minimal 1 hari)');
+        return;
+      }
+
+      // Parsing tanggal beli sebagai waktu lokal (tepat tengah malam)
+      const tanggalBeli = new Date(tanggalBeliStr + 'T00:00:00');
+      if (isNaN(tanggalBeli.getTime())) {
+        alert('Format tanggal salah');
+        return;
+      }
+
+      // Hitung tanggal habis (lokal)
+      const tanggalHabis = new Date(tanggalBeli);
+      tanggalHabis.setDate(tanggalBeli.getDate() + durasiHari);
+
+      const akunBaru = {
+        id: Date.now().toString() + Math.random().toString(36).substr(2, 4),
+        nama: nama,
+        tanggalBeli: formatLocalDate(tanggalBeli),
+        tanggalHabis: formatLocalDate(tanggalHabis)
+      };
+
+      const dataLama = getAkunData();
+      dataLama.push(akunBaru);
+      saveAkunData(dataLama);
+
+      // Reset form
+      namaInput.value = '';
+      setDefaultDate();
+      durasiSelect.value = '30';
+      customWrapper.classList.remove('active');
+      customInput.value = '1';
+
+      renderAkunList();
+    }
+
+    function hapusAkun(id) {
+      let data = getAkunData();
+      data = data.filter(akun => akun.id !== id);
+      saveAkunData(data);
+      renderAkunList();
+    }
+
+    // Hitung sisa waktu dari string tanggal habis YYYY-MM-DD (waktu lokal)
+    function hitungSisaWaktu(tanggalHabisStr) {
+      const sekarang = new Date();
+      const habis = new Date(tanggalHabisStr + 'T00:00:00');
+      const selisihMs = habis.getTime() - sekarang.getTime();
+
+      if (selisihMs <= 0) {
+        return {
+          teks: '⛔ HANGUS / EXPIRED',
+          isExpired: true,
+          isWarning: false,
+          totalHari: -1,
+        };
+      }
+
+      const totalDetik = Math.floor(selisihMs / 1000);
+      const hari = Math.floor(totalDetik / 86400);
+      const sisaDetikSetelahHari = totalDetik % 86400;
+      const jam = Math.floor(sisaDetikSetelahHari / 3600);
+      const sisaDetikSetelahJam = sisaDetikSetelahHari % 3600;
+      const menit = Math.floor(sisaDetikSetelahJam / 60);
+      const detik = sisaDetikSetelahJam % 60;
+
+      const isWarning = hari < 3;
+
+      let teks = '';
+      if (hari > 0) teks += `${hari} Hari `;
+      teks += `${jam} Jam ${menit} Menit ${detik} Detik`;
+
+      return { teks, isExpired: false, isWarning, totalHari: hari };
+    }
+
+    function renderAkunList() {
+      const data = getAkunData();
+      jumlahAkunSpan.textContent = `${data.length} akun`;
+
+      if (data.length === 0) {
+        akunContainer.innerHTML = '<div class="empty-state">✨ Belum ada akun. Tambahkan di atas.</div>';
+        if (window.__countdownInterval) {
+          clearInterval(window.__countdownInterval);
+          window.__countdownInterval = null;
+        }
+        return;
+      }
+
+      let html = '';
+      data.forEach(akun => {
+        const tglBeli = akun.tanggalBeli;
+        const tglHabis = akun.tanggalHabis;
+
+        const tglBeliFormatted = new Date(tglBeli + 'T00:00:00').toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
+        const tglHabisFormatted = new Date(tglHabis + 'T00:00:00').toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' });
+
+        html += `
+          <div class="akun-item" data-akun-id="${akun.id}">
+            <div class="info-akun">
+              <div class="nama-apk">📌 ${escapeHTML(akun.nama)}</div>
+              <div class="tanggal-info">
+                🛒 Dibeli: ${tglBeliFormatted}  •  🏁 Berakhir: ${tglHabisFormatted}
+              </div>
+              <div class="countdown-box" id="countdown-${akun.id}">⏳ menghitung...</div>
+            </div>
+            <button class="btn-hapus" data-hapus-id="${akun.id}">🗑 Hapus</button>
+          </div>
+        `;
+      });
+
+      akunContainer.innerHTML = html;
+
+      document.querySelectorAll('.btn-hapus').forEach(btn => {
+        btn.addEventListener('click', function(e) {
+          const id = this.getAttribute('data-hapus-id');
+          if (id && confirm('Hapus akun ini dari tracker?')) {
+            hapusAkun(id);
+          }
+        });
+      });
+
+      if (window.__countdownInterval) clearInterval(window.__countdownInterval);
+
+      function updateAllCountdowns() {
+        const items = document.querySelectorAll('.akun-item');
+        if (items.length === 0) {
+          if (window.__countdownInterval) {
+            clearInterval(window.__countdownInterval);
+            window.__countdownInterval = null;
+          }
+          return;
+        }
+        const currentData = getAkunData();
+        items.forEach(item => {
+          const akunId = item.getAttribute('data-akun-id');
+          const countdownElement = document.getElementById(`countdown-${akunId}`);
+          if (!countdownElement) return;
+
+          const akun = currentData.find(a => a.id === akunId);
+          if (!akun) {
+            countdownElement.textContent = '⌛ data terhapus';
+            countdownElement.className = 'countdown-box';
+            return;
+          }
+
+          const sisa = hitungSisaWaktu(akun.tanggalHabis);
+          countdownElement.textContent = sisa.teks;
+          countdownElement.classList.remove('status-warning', 'status-expired');
+          if (sisa.isExpired) countdownElement.classList.add('status-expired');
+          else if (sisa.isWarning) countdownElement.classList.add('status-warning');
+        });
+      }
+
+      updateAllCountdowns();
+      window.__countdownInterval = setInterval(() => {
+        if (document.getElementById('akunContainer')) {
+          updateAllCountdowns();
+        } else {
+          clearInterval(window.__countdownInterval);
+          window.__countdownInterval = null;
+        }
+      }, 1000);
+    }
+
+    function escapeHTML(str) {
+      return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#039;');
+    }
+
+    btnTambah.addEventListener('click', tambahAkun);
+    renderAkunList();
+
+    window.addEventListener('storage', function(e) {
+      if (e.key === STORAGE_KEY) renderAkunList();
+    });
+  })();
+</script>
+</body>
+</html>
